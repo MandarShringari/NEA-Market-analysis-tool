@@ -3,8 +3,13 @@ __pycache__/
 *.py[cod]
 *$py.class
 
-# Virtual environments
-venv/
+# The app lives in venv/. Ignore only the generated environment contents there.
+/venv/bin/
+/venv/include/
+/venv/lib/
+/venv/lib64
+/venv/share/
+/venv/pyvenv.cfg
 env/
 ENV/
 .venv/
@@ -30,9 +35,12 @@ dist/
 # Environment variables
 .env
 
-# SQLite databases (remove if you WANT to upload DB)
+# Local SQLite databases and transaction files
 *.sqlite3
 *.db
+*.db-journal
+*.db-wal
+*.db-shm
 
 # Pytest
 .pytest_cache/
