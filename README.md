@@ -1,68 +1,34 @@
 # NEA Market Analysis Tool
 
-This project is a Python-based market analysis and stock prediction system developed for my A-Level Computer Science NEA.
+A Python desktop app for exploring stock prices. Build a personal portfolio, inspect historical prices on a candlestick chart, and overlay a 30-step forecast to see how a simple model extends the latest closing price.
 
-The application retrieves historical stock data, stores it in a structured database, and uses a linear regression model to predict future closing prices. It also generates visualisations to support analysis of market trends.
+Built by **Mandar Shringari** for the A-Level Computer Science NEA.
 
----
+## Try it locally
 
-## Overview
+Use Python 3.12 with Tkinter installed. From the repository root, create a virtual environment called `.venv`. The existing `venv/` directory holds the application source.
 
-The system performs the following tasks:
+```sh
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install yfinance pandas numpy matplotlib scikit-learn
+python venv/GUI.py
+```
 
-- Retrieves and stores historical stock data
-- Manages data using a relational database
-- Trains a linear regression model on historical prices
-- Predicts closing prices for the next 7 days
-- Displays graphical representations of trends and predictions
-- Updates stored data when new information becomes available
+On Windows PowerShell, activate the environment with `.\.venv\Scripts\Activate.ps1`. The app creates its SQLite database on first launch and needs an internet connection to download prices from Yahoo Finance.
 
----
+## Explore a stock
 
-## Technologies Used
+1. Create a local account and sign in.
+2. Add a ticker such as `AAPL` to your portfolio to retrieve its price history.
+3. Open the chart and compare the historical candles with the forecast. Each candle shows the opening, high, low, and closing prices for its period.
 
-- Python  
-- Pandas  
-- NumPy  
-- Matplotlib  
-- Scikit-learn  
-- SQLite  
+## How the forecast works
 
+The model pairs each observed closing price with the preceding close and fits a linear regression. Starting from the latest close, it feeds each prediction back into the model to produce the next one. This makes the forecast easy to inspect and also means an early prediction error can carry through the rest of the series.
 
-## Installation
+## Explore the source
 
-Clone the repository:
-git clone https://github.com/MandarShringari/NEA-Market-analysis-tool.git
-cd NEA-Market-analysis-tool
-
-Install required packages:
-pip install pandas numpy matplotlib scikit-learn
-
----
-
-## Running the Program
-The program will retrieve data, update the database, train the model, generate predictions, and display results.
-
----
-
-## Machine Learning Approach
-
-The system uses linear regression to model the relationship between time and closing price. Historical data is used to train the model, which is then applied to forecast short-term future values.
-
----
-
-## Purpose
-
-The aim of this project is to demonstrate practical application of:
-
-- data management  
-- machine learning  
-- predictive modelling  
-- financial data analysis  
-
----
-
-## Author
-
-Mandar Shringari  
-A-Level Computer Science NEA Project
+- [Desktop interface](venv/GUI.py) — account, portfolio, and chart screens.
+- [Data retrieval](venv/data_retrival.py) and [database schema](venv/database.py) — how prices reach local storage.
+- [Regression model](venv/regression.py) and [chart rendering](venv/data_plotting.py) — how stored prices become a forecast and a candlestick chart.

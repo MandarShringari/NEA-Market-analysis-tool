@@ -1,13 +1,16 @@
 import sqlite3
+
 class DatabaseManager:
     def __init__(self):
         super().__init__()
-
+        # Connect to the database file - this creates it if it doesn't exist
         self.connect_db = sqlite3.connect('marketanalysis_2.db')
         self.cursor_obj = self.connect_db.cursor()
- 
+
+        # Enable foreign keys so that relationships between tables work properly
         self.cursor_obj.execute("PRAGMA foreign_keys = ON;")
-   
+
+        # Create the USER table to store user accounts and login info
         self.cursor_obj.execute("""
         CREATE TABLE IF NOT EXISTS USER(
             userID INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -16,7 +19,7 @@ class DatabaseManager:
             hashedPassword TEXT NOT NULL
         );
         """)
-
+        # Create the PORTFOLIO table for each user's stock portfolio
         self.cursor_obj.execute("""
         CREATE TABLE IF NOT EXISTS PORTFOLIO(
             portfolioID INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -29,7 +32,7 @@ class DatabaseManager:
             FOREIGN KEY (userID) REFERENCES USER(userID)
         );
         """)
-
+        # Create the STOCK_PLOTTING table to store historical stock data for plotting
         self.cursor_obj.execute("""
         CREATE TABLE IF NOT EXISTS STOCK_PLOTTING(
             DateID DATE NOT NULL,
@@ -44,6 +47,7 @@ class DatabaseManager:
         );
         """)
 
+        # Create the STOCK_LIST table as a lookup for available stocks
         self.cursor_obj.execute("""
         CREATE TABLE IF NOT EXISTS STOCK_LIST(
             stockListID INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -51,16 +55,9 @@ class DatabaseManager:
             companyname TEXT NOT NULL
         );
         """)
-
-        # Clear all data from tables (reset database content)
-        # Order matters because of foreign keys
-        self.cursor_obj.execute("DELETE FROM STOCK_PLOTTING;")
-        self.cursor_obj.execute("DELETE FROM PORTFOLIO;")
-        self.cursor_obj.execute("DELETE FROM USER;")
-        self.cursor_obj.execute("DELETE FROM STOCK_LIST;")
-
-        # Re-seed STOCK_LIST with commonly used tickers (stocks, indices, commodities, crypto)
-        self.cursor_obj.executemany(
+        # This part would add some common tickers to the STOCK_LIST, but it's commented out for now
+        # I might uncomment it later if we need it
+        '''self.cursor_obj.executemany(
             "INSERT OR IGNORE INTO STOCK_LIST (tickername, companyname) VALUES (?, ?);",
             [
                 # Major US stocks
@@ -111,8 +108,13 @@ class DatabaseManager:
                 ("XRP-USD", "Ripple"),
                 ("ADA-USD", "Cardano")
             ]
-        )
-
+        )'''
+        # These lines would clear the database each time, but they're commented out
+        # I used them for testing to start fresh
+        #self.cursor_obj.execute("DELETE FROM STOCK_PLOTTING;")
+        #self.cursor_obj.execute("DELETE FROM PORTFOLIO;")
+        #self.cursor_obj.execute("DELETE FROM USER;")
         self.connect_db.commit()
- 
-DatabaseManager()
+
+if __name__ == "__main__":
+    DatabaseManager()
